@@ -1,0 +1,87 @@
+/**
+ * Catalog of technologies → Simple Icons slug. Mirrors the admin copy.
+ * The portfolio gets tech *names* from the DB and looks up the brand logo here.
+ */
+
+export type TechCatalogEntry = { name: string; slug: string }
+
+export const TECHS: TechCatalogEntry[] = [
+  { name: 'JavaScript', slug: 'javascript' },
+  { name: 'TypeScript', slug: 'typescript' },
+  { name: 'Python', slug: 'python' },
+  { name: 'PHP', slug: 'php' },
+  { name: 'Dart', slug: 'dart' },
+  { name: 'Kotlin', slug: 'kotlin' },
+  { name: 'Swift', slug: 'swift' },
+  { name: 'Java', slug: 'openjdk' },
+  { name: 'C++', slug: 'cplusplus' },
+  { name: 'C#', slug: 'csharp' },
+  { name: 'Go', slug: 'go' },
+  { name: 'Rust', slug: 'rust' },
+  { name: 'Ruby', slug: 'ruby' },
+  { name: 'HTML5', slug: 'html5' },
+  { name: 'CSS3', slug: 'css' },
+  { name: 'Sass', slug: 'sass' },
+  { name: 'React', slug: 'react' },
+  { name: 'Next.js', slug: 'nextdotjs' },
+  { name: 'Vue', slug: 'vuedotjs' },
+  { name: 'Nuxt', slug: 'nuxt' },
+  { name: 'Angular', slug: 'angular' },
+  { name: 'Svelte', slug: 'svelte' },
+  { name: 'Astro', slug: 'astro' },
+  { name: 'Remix', slug: 'remix' },
+  { name: 'Tailwind CSS', slug: 'tailwindcss' },
+  { name: 'Bootstrap', slug: 'bootstrap' },
+  { name: 'Redux', slug: 'redux' },
+  { name: 'Vite', slug: 'vite' },
+  { name: 'Framer Motion', slug: 'framer' },
+  { name: 'Three.js', slug: 'threedotjs' },
+  { name: 'GSAP', slug: 'greensock' },
+  { name: 'React Native', slug: 'react' },
+  { name: 'Expo', slug: 'expo' },
+  { name: 'Flutter', slug: 'flutter' },
+  { name: 'Ionic', slug: 'ionic' },
+  { name: 'Android', slug: 'android' },
+  { name: 'Capacitor', slug: 'capacitor' },
+  { name: 'Node.js', slug: 'nodedotjs' },
+  { name: 'Express', slug: 'express' },
+  { name: 'NestJS', slug: 'nestjs' },
+  { name: 'Django', slug: 'django' },
+  { name: 'Flask', slug: 'flask' },
+  { name: 'FastAPI', slug: 'fastapi' },
+  { name: 'Laravel', slug: 'laravel' },
+  { name: 'Spring', slug: 'spring' },
+  { name: 'GraphQL', slug: 'graphql' },
+  { name: 'Socket.io', slug: 'socketdotio' },
+  { name: 'PostgreSQL', slug: 'postgresql' },
+  { name: 'MySQL', slug: 'mysql' },
+  { name: 'MongoDB', slug: 'mongodb' },
+  { name: 'Redis', slug: 'redis' },
+  { name: 'SQLite', slug: 'sqlite' },
+  { name: 'Prisma', slug: 'prisma' },
+  { name: 'Supabase', slug: 'supabase' },
+  { name: 'Firebase', slug: 'firebase' },
+  { name: 'Appwrite', slug: 'appwrite' },
+  { name: 'Git', slug: 'git' },
+  { name: 'GitHub', slug: 'github' },
+  { name: 'GitLab', slug: 'gitlab' },
+  { name: 'Docker', slug: 'docker' },
+  { name: 'Kubernetes', slug: 'kubernetes' },
+  { name: 'Vercel', slug: 'vercel' },
+  { name: 'Netlify', slug: 'netlify' },
+  { name: 'Cloudflare', slug: 'cloudflare' },
+  { name: 'AWS', slug: 'amazonwebservices' },
+  { name: 'Figma', slug: 'figma' },
+  { name: 'Sketch', slug: 'sketch' },
+  { name: 'Postman', slug: 'postman' },
+  { name: 'Notion', slug: 'notion' },
+  { name: 'Stripe', slug: 'stripe' },
+  { name: 'Jira', slug: 'jira' },
+]
+
+const slugByName = new Map(TECHS.map((t) => [t.name.toLowerCase(), t.slug]))
+
+/** Returns the Simple Icons slug for a tech name, or null if unknown. */
+export function slugForTech(name: string): string | null {
+  return slugByName.get(name.trim().toLowerCase()) ?? null
+}

@@ -5,6 +5,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { type Project } from '@/data/portfolio'
 import { useLang } from '@/i18n/LanguageContext'
 import { useProjects } from '@/data/ProjectsContext'
+import { slugForTech } from '@/lib/techCatalog'
 
 /**
  * Fullscreen project showcase (the "window" gallery).
@@ -138,14 +139,25 @@ function Panel({
                 {project.description}
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-white/25 px-4 py-1.5 font-mono text-xs text-paper/85"
-                  >
-                    {tag}
-                  </span>
-                ))}
+                {project.tags.map((tag) => {
+                  const slug = slugForTech(tag)
+                  return (
+                    <span
+                      key={tag}
+                      className="flex items-center gap-2 rounded-full border border-white/25 px-4 py-1.5 font-mono text-xs text-paper/85"
+                    >
+                      {slug && (
+                        <img
+                          src={`https://cdn.simpleicons.org/${slug}/ffffff`}
+                          alt=""
+                          className="size-3.5 opacity-90"
+                          loading="lazy"
+                        />
+                      )}
+                      {tag}
+                    </span>
+                  )
+                })}
               </div>
             </div>
 

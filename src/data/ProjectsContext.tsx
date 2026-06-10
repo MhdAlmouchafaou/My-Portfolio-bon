@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from 'react'
 import { supabase } from '@/lib/supabase'
-import { projects as staticProjects, type Project } from '@/data/portfolio'
+import { type Project } from '@/data/portfolio'
 import { useLang } from '@/i18n/LanguageContext'
 import type { Lang } from '@/i18n/translations'
 
@@ -98,7 +98,7 @@ export function ProjectsProvider({ children }: { children: ReactNode }) {
       .order('position', { ascending: true })
       .then(({ data, error }) => {
         if (!alive) return
-        if (!error && data && data.length) setRows(data as Row[])
+        if (!error && data) setRows(data as Row[])
         setLoading(false)
       })
     return () => {
@@ -106,10 +106,8 @@ export function ProjectsProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  // Use DB rows if we got any; otherwise fall back to the bundled static list.
-  const projects: Project[] = rows
-    ? rows.map((r) => rowToProject(r, lang))
-    : staticProjects
+  // Projects come exclusively from the database (no static fallback).
+  const projects: Project[] = (rows ?? []).map((r) => rowToProject(r, lang))
 
   const getProject = (id: string) => projects.find((p) => p.id === id)
 

@@ -1,17 +1,13 @@
 import { useEffect } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight, ArrowRight, Code2 } from 'lucide-react'
-import { profile, stack as stackGroups } from '@/data/portfolio'
+import { profile } from '@/data/portfolio'
 import { Reveal } from '@/components/anim/Reveal'
 import { Magnetic } from '@/components/anim/Magnetic'
 import { useLang } from '@/i18n/LanguageContext'
 import { useProjects } from '@/data/ProjectsContext'
 import { useSEO, SEO_SITE } from '@/hooks/useSEO'
-
-/** Flatten tech name → slug lookup so we can show logos for a project's tags. */
-const techSlug = new Map(
-  stackGroups.flatMap((g) => g.items).map((it) => [it.name, it.slug]),
-)
+import { slugForTech } from '@/lib/techCatalog'
 
 export function ProjectDetail() {
   const { id } = useParams<{ id: string }>()
@@ -272,7 +268,7 @@ export function ProjectDetail() {
             </Reveal>
             <div className="flex flex-wrap gap-3">
               {project.tags.map((tag, i) => {
-                const slug = techSlug.get(tag)
+                const slug = slugForTech(tag)
                 return (
                   <Reveal key={tag} index={i}>
                     <span className="flex items-center gap-2.5 rounded-full border border-line bg-white/60 py-2.5 pr-5 pl-2.5">
