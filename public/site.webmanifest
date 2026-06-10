@@ -1,0 +1,23 @@
+{
+  "name": "MHD Almouchafaou — Développeur Full Stack",
+  "short_name": "MHD Almouchafaou",
+  "description": "Portfolio de MHD Almouchafaou, développeur full stack web et mobile.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#f5f3ee",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

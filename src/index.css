@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Fonts
+   - Display: Clash Display (modern, characterful) for big headings
+   - Sans / body / UI: General Sans (elegant, warm geometric)
+   - Serif accent: Instrument Serif italic for editorial flourishes
+   - Mono: Geist Mono for technical labels
+   Loaded via <link> in index.html for performance.
+--------------------------------------------------------------------------- */
+
+@theme {
+  --font-sans: 'General Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Clash Display', 'General Sans', sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+  /* Swiss minimal palette — warm off-white, near-black ink, one electric accent */
+  --color-paper: #f5f3ee;
+  --color-ink: #0d0d0c;
+  --color-ink-soft: #6b6b66;
+  --color-line: #e0ddd4;
+  --color-accent: #2c2c2c;
+  --color-electric: #3b3bff;
+
+  /* Fluid type scale (clamp-based, set as utilities below) */
+  --tracking-tightest: -0.04em;
+
+  /* Motion tokens */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+  --cursor-size: 0;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  /* Lenis handles smooth scroll; keep native off to avoid conflicts */
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  @apply bg-paper text-ink font-sans;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* Thin, design-forward scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 99px;
+}
+
+/* ---------------------------------------------------------------------------
+   Utilities
+--------------------------------------------------------------------------- */
+
+/* Fluid display heading — scales from mobile to ultrawide */
+.text-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 11vw, 12rem);
+  line-height: 0.9;
+  letter-spacing: var(--tracking-tightest);
+  font-weight: 600;
+}
+
+.text-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+
+/* Serif italic keeps its own family even inside display contexts */
+.text-display .font-serif,
+.text-headline .font-serif,
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Used by the text-mask reveal — clips children to their line box */
+.line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee var(--marquee-duration, 30s) linear infinite;
+}
+
+.group-marquee:hover .animate-marquee {
+  animation-play-state: paused;
+}
