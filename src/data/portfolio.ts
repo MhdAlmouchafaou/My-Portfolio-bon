@@ -29,6 +29,16 @@ export const profile = {
       icon: 'github',
     },
     {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/mhd-almouchafaou-aa6a5b2a1',
+      icon: 'linkedin',
+    },
+    {
+      label: 'Instagram',
+      href: 'https://www.instagram.com/almouchafaoumhd',
+      icon: 'instagram',
+    },
+    {
       label: 'WhatsApp',
       href: 'https://wa.me/237692216098',
       icon: 'whatsapp',
@@ -37,11 +47,6 @@ export const profile = {
       label: 'Email',
       href: 'mailto:mhdalmouchafaou@gmail.com',
       icon: 'gmail',
-    },
-    {
-      label: 'Site',
-      href: 'https://mhd-almouchafaou.online',
-      icon: 'googlechrome',
     },
   ],
 } as const

@@ -36,16 +36,16 @@ export function Contact() {
           className="font-serif text-[clamp(2.5rem,7vw,6rem)] leading-[1] italic"
         />
 
-        <div className="mt-16">
-          <Magnetic strength={0.5} className="inline-block">
+        <div className="mt-12 md:mt-16">
+          <Magnetic strength={0.5} className="inline-block max-w-full">
             <a
               href={`mailto:${profile.email}`}
               data-cursor
               data-cursor-label="Écrire"
-              className="group inline-flex items-center gap-4 rounded-full bg-ink px-8 py-5 text-lg text-paper transition-colors hover:bg-electric md:text-xl"
+              className="group inline-flex max-w-full items-center gap-2.5 rounded-full bg-ink px-5 py-3.5 text-sm text-paper transition-colors hover:bg-electric sm:gap-4 sm:px-8 sm:py-5 sm:text-lg md:text-xl"
             >
-              {profile.email}
-              <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:rotate-45" />
+              <span className="truncate">{profile.email}</span>
+              <ArrowUpRight className="size-4 shrink-0 transition-transform duration-300 group-hover:rotate-45 sm:size-5" />
             </a>
           </Magnetic>
         </div>
@@ -71,13 +71,24 @@ export function Contact() {
               aria-label={s.label}
               className="group flex items-center gap-2.5 rounded-full border border-line px-4 py-2.5 transition-colors hover:border-ink hover:bg-ink hover:text-paper"
             >
-              <img
-                src={`https://cdn.simpleicons.org/${s.icon}/0d0d0c`}
-                alt=""
-                width={16}
-                height={16}
-                className="size-4 transition-all duration-300 group-hover:[filter:invert(1)]"
-              />
+              {s.icon === 'linkedin' ? (
+                // Simple Icons removed LinkedIn (brand); inline SVG fallback.
+                <svg
+                  viewBox="0 0 24 24"
+                  className="size-4 fill-ink transition-colors duration-300 group-hover:fill-paper"
+                  aria-hidden
+                >
+                  <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .78 0 1.74v20.52C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.74V1.74C24 .78 23.2 0 22.22 0z" />
+                </svg>
+              ) : (
+                <img
+                  src={`https://cdn.simpleicons.org/${s.icon}/0d0d0c`}
+                  alt=""
+                  width={16}
+                  height={16}
+                  className="size-4 transition-all duration-300 group-hover:[filter:invert(1)]"
+                />
+              )}
               <span className="font-mono text-xs tracking-wide uppercase">
                 {s.label}
               </span>
