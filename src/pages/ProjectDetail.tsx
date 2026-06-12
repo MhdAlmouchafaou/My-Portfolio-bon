@@ -1,9 +1,10 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight, ArrowRight, Code2 } from 'lucide-react'
 import { profile } from '@/data/portfolio'
 import { Reveal } from '@/components/anim/Reveal'
 import { Magnetic } from '@/components/anim/Magnetic'
+import { Lightbox } from '@/components/Lightbox'
 import { useLang } from '@/i18n/LanguageContext'
 import { useProjects } from '@/data/ProjectsContext'
 import { useSEO, SEO_SITE } from '@/hooks/useSEO'
@@ -13,6 +14,7 @@ export function ProjectDetail() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const { t, lang } = useLang()
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
   const { projects } = useProjects()
   const index = projects.findIndex((p) => p.id === id)
@@ -306,21 +308,25 @@ export function ProjectDetail() {
                 {t.detail.gallery}
               </span>
             </Reveal>
-            <div className="grid gap-6 md:grid-cols-2">
+            {/* Masonry: images keep their natural proportions (no crop),
+                laid out across columns. Click to open the fullscreen viewer. */}
+            <div className="columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-5">
               {project.gallery.map((src, i) => (
-                <Reveal key={src} index={i % 2}>
-                  <div
-                    className={`overflow-hidden rounded-2xl ${
-                      i === 0 ? 'md:col-span-2' : ''
-                    }`}
+                <Reveal key={src} index={i % 3}>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIndex(i)}
+                    data-cursor
+                    data-cursor-label="Voir"
+                    className="group block w-full overflow-hidden rounded-2xl border border-line"
                   >
                     <img
                       src={src}
                       alt={`${project.title} — vue ${i + 1}`}
                       loading="lazy"
-                      className="aspect-video w-full object-cover transition-transform duration-700 hover:scale-105"
+                      className="w-full transition-transform duration-700 group-hover:scale-[1.03]"
                     />
-                  </div>
+                  </button>
                 </Reveal>
               ))}
             </div>
@@ -369,6 +375,14 @@ export function ProjectDetail() {
           </div>
         </div>
       </section>
+
+      {/* Fullscreen image viewer */}
+      <Lightbox
+        images={project.gallery ?? []}
+        index={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onChange={setLightboxIndex}
+      />
     </main>
   )
 }

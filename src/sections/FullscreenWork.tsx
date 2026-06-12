@@ -20,6 +20,8 @@ import { slugForTech } from '@/lib/techCatalog'
  * the next. We additionally animate each panel's own exit (scale/round/opacity)
  * across its segment so the hand-off reads as a window sliding out.
  */
+const MAX_FEATURED = 4
+
 export function FullscreenWork() {
   const ref = useRef<HTMLElement>(null)
   const { t } = useLang()
@@ -29,22 +31,38 @@ export function FullscreenWork() {
     offset: ['start start', 'end end'],
   })
 
-  const count = projects.length
+  // Only the first 4 projects appear in the scrollytelling showcase.
+  const featured = projects.slice(0, MAX_FEATURED)
+  const count = featured.length
+  const hasMore = projects.length > MAX_FEATURED
 
   return (
     <section id="work" ref={ref} className="relative bg-paper">
       {/* Section heading scrolls in before the panels */}
-      <div className="px-6 pt-28 pb-10 md:px-12">
-        <span className="font-mono text-xs tracking-widest text-ink-soft uppercase">
-          {t.work.label}
-        </span>
-        <h2 className="mt-3 text-headline">
-          {t.work.heading1}{' '}
-          <span className="font-serif italic">{t.work.heading2}</span>
-        </h2>
+      <div className="flex items-end justify-between gap-6 px-6 pt-28 pb-10 md:px-12">
+        <div>
+          <span className="font-mono text-xs tracking-widest text-ink-soft uppercase">
+            {t.work.label}
+          </span>
+          <h2 className="mt-3 text-headline">
+            {t.work.heading1}{' '}
+            <span className="font-serif italic">{t.work.heading2}</span>
+          </h2>
+        </div>
+
+        {hasMore && (
+          <Link
+            to="/projets"
+            data-cursor
+            className="group hidden shrink-0 items-center gap-2 rounded-full border border-ink px-5 py-2.5 text-sm font-medium transition-colors hover:bg-ink hover:text-paper sm:flex"
+          >
+            {t.work.seeMore}
+            <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
+          </Link>
+        )}
       </div>
 
-      {projects.map((project, i) => (
+      {featured.map((project, i) => (
         <Panel
           key={project.id}
           project={project}
@@ -53,6 +71,20 @@ export function FullscreenWork() {
           progress={scrollYProgress}
         />
       ))}
+
+      {/* Mobile "see more" — below the panels */}
+      {hasMore && (
+        <div className="flex justify-center px-6 py-12 sm:hidden">
+          <Link
+            to="/projets"
+            data-cursor
+            className="group flex items-center gap-2 rounded-full border border-ink px-6 py-3 text-sm font-medium transition-colors hover:bg-ink hover:text-paper"
+          >
+            {t.work.seeMore}
+            <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
+          </Link>
+        </div>
+      )}
     </section>
   )
 }

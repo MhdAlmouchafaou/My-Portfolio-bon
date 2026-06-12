@@ -4,6 +4,7 @@ import { LanguageProvider } from '@/i18n/LanguageContext'
 import { ProjectsProvider } from '@/data/ProjectsContext'
 import { Home } from '@/pages/Home'
 import { ProjectDetail } from '@/pages/ProjectDetail'
+import { AllProjects } from '@/pages/AllProjects'
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
           <Cursor />
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/projets" element={<AllProjects />} />
             <Route path="/projet/:id" element={<ProjectDetail />} />
           </Routes>
         </BrowserRouter>

@@ -43,6 +43,10 @@ const data = {
       heading1: 'Réalisations',
       heading2: 'récentes.',
       caseStudy: 'Étude de cas',
+      seeMore: 'Voir plus',
+      allTitle: 'Tous les projets',
+      allSubtitle: 'L’ensemble de mes réalisations.',
+      back: 'Retour',
     },
     brand: {
       keywords: 'Design · Code · Mobile · Performance',
@@ -122,6 +126,10 @@ const data = {
       heading1: 'Selected',
       heading2: 'projects.',
       caseStudy: 'Case study',
+      seeMore: 'See more',
+      allTitle: 'All projects',
+      allSubtitle: 'Every project I’ve worked on.',
+      back: 'Back',
     },
     brand: {
       keywords: 'Design · Code · Mobile · Performance',
