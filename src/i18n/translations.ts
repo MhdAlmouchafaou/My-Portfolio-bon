@@ -22,8 +22,8 @@ const data = {
     },
     hero: {
       eyebrow: 'MHD Almouchafaou',
-      titleLine1: 'Créateur',
-      titleLine2: "d'expériences",
+      titleLine1: 'Co-fondateur',
+      titleLine2: "d'Amiral Studio",
       role: 'Développeur Full Stack — Web & Mobile',
       tagline:
         'Je transforme vos idées en produits web et mobiles rapides, élégants et qui marquent.',
@@ -67,6 +67,7 @@ const data = {
       heading1: 'Un projet en tête ?',
       heading2: 'Donnons-lui vie.',
       footerRole: 'Développeur Full Stack',
+      cofounderOf: 'Co-fondateur de',
       copyright: 'Conçu & développé avec soin',
     },
     detail: {
@@ -105,8 +106,8 @@ const data = {
     },
     hero: {
       eyebrow: 'MHD Almouchafaou',
-      titleLine1: 'Crafting',
-      titleLine2: 'digital experiences',
+      titleLine1: 'Co-founder',
+      titleLine2: 'of Amiral Studio',
       role: 'Full Stack Developer — Web & Mobile',
       tagline:
         'I turn your ideas into fast, polished web and mobile products that leave a mark.',
@@ -150,6 +151,7 @@ const data = {
       heading1: 'Got a project in mind?',
       heading2: "Let's build it.",
       footerRole: 'Full Stack Developer',
+      cofounderOf: 'Co-founder of',
       copyright: 'Designed & developed with care',
     },
     detail: {

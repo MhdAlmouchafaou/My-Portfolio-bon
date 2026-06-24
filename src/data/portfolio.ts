@@ -251,6 +251,13 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
+    role: 'Co-fondateur',
+    company: 'Amiral Studio',
+    period: '2025 — Présent',
+    description:
+      'Co-fondateur d’Amiral Studio, product studio qui conçoit et publie des solutions SaaS, applications mobiles et intégrations IA pour startups, scale-ups et entreprises ambitieuses. — Reflecting Excellence.',
+  },
+  {
     role: 'Développeur Full Stack',
     company: 'Freelance',
     period: '2024 — Présent',

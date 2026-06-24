@@ -65,7 +65,7 @@ export function Hero({ ready }: { ready: boolean }) {
                   <span className="inline-block h-px w-10 bg-ink/30" />
                   {t.hero.eyebrow}
                 </span>
-                <h1 className="text-display font-display font-semibold leading-[0.85]">
+                <h1 className="font-display text-[clamp(2.5rem,8.5vw,8.5rem)] leading-[0.85] font-semibold tracking-tight">
                   {t.hero.titleLine1}
                 </h1>
               </motion.div>
@@ -79,7 +79,7 @@ export function Hero({ ready }: { ready: boolean }) {
               transition={{ duration: 0.9, delay: 0.45, ease: 'easeOut' }}
             >
               <motion.div {...enter(0.5)}>
-                <h1 className="text-display font-serif leading-[0.85] italic">
+                <h1 className="font-serif text-[clamp(2.5rem,8.5vw,8.5rem)] leading-[0.85] italic">
                   {t.hero.titleLine2}
                 </h1>
                 <span className="mt-4 block font-mono text-xs tracking-widest text-ink-soft uppercase">

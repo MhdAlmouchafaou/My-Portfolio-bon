@@ -58,6 +58,18 @@ export function Contact() {
           <div className="mt-1 text-sm text-ink-soft">
             {t.contact.footerRole} — {profile.location}
           </div>
+          <div className="mt-2 text-sm text-ink-soft">
+            {t.contact.cofounderOf}{' '}
+            <a
+              href="https://www.amiral-studio.com"
+              target="_blank"
+              rel="noreferrer"
+              data-cursor
+              className="font-medium text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:text-electric hover:decoration-electric"
+            >
+              Amiral Studio
+            </a>
+          </div>
         </div>
 
         <nav className="flex flex-wrap gap-3">

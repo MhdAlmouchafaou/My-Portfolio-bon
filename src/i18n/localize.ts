@@ -135,6 +135,13 @@ export function localizeProject(id: string, lang: Lang): Project | undefined {
 
 const experienceEN: Array<Partial<Experience>> = [
   {
+    role: 'Co-founder',
+    company: 'Amiral Studio',
+    period: '2025 — Present',
+    description:
+      'Co-founder of Amiral Studio, a product studio that designs and ships SaaS solutions, mobile apps and AI integrations for startups, scale-ups and ambitious companies. — Reflecting Excellence.',
+  },
+  {
     role: 'Full Stack Developer',
     company: 'Freelance',
     period: '2024 — Present',
