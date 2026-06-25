@@ -5,6 +5,7 @@ import {
   useMotionValueEvent,
   useScroll,
 } from 'framer-motion'
+import { Download } from 'lucide-react'
 import { profile, navLinks } from '@/data/portfolio'
 import { Magnetic } from '@/components/anim/Magnetic'
 import { useLang } from '@/i18n/LanguageContext'
@@ -163,15 +164,17 @@ export function Navbar() {
             </span>
           </button>
 
-          {/* Desktop CTA — hidden on mobile */}
+          {/* Desktop CTA — download CV (hidden on mobile) */}
           <Magnetic strength={0.3} className="hidden md:block">
             <a
-              href="#contact"
-              data-scroll-to="#contact"
+              href="/CV-MHD.pdf"
+              download="CV-MHD-Almouchafaou.pdf"
               data-cursor
-              className="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-electric"
+              data-cursor-label={t.nav.cvLabel}
+              className="flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-electric"
             >
-              {t.nav.cta}
+              <Download className="size-4" strokeWidth={2} />
+              {t.nav.cv}
             </a>
           </Magnetic>
 
@@ -279,12 +282,13 @@ function MobileMenu({
               </span>
             </button>
             <a
-              href="#contact"
-              data-scroll-to="#contact"
+              href="/CV-MHD.pdf"
+              download="CV-MHD-Almouchafaou.pdf"
               onClick={onClose}
-              className="rounded-full bg-paper px-6 py-3.5 text-sm font-medium text-ink"
+              className="flex items-center gap-2 rounded-full bg-paper px-6 py-3.5 text-sm font-medium text-ink"
             >
-              {t.nav.cta}
+              <Download className="size-4" strokeWidth={2} />
+              {t.nav.cv}
             </a>
           </div>
         </motion.div>
