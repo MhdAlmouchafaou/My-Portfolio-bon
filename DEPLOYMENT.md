@@ -4,14 +4,28 @@ Le portfolio est hébergé sur **Vercel**, déployé automatiquement depuis GitH
 
 ## Configuration
 
-Tout est dans [`vercel.json`](./vercel.json) :
+[`vercel.json`](./vercel.json) contient le **SPA fallback** : toutes les routes
+renvoient `index.html`, ce qui corrige les erreurs **404** sur les routes
+profondes (`/projets`, `/projet/...`). Vercel sert d'abord les fichiers
+statiques (assets, `llms.txt`, `sitemap.xml`…) puis applique ce rewrite.
 
-- **buildCommand** : `npm run build`
-- **outputDirectory** : `dist`
-- **rewrites** : toutes les routes sans extension (`/projets`, `/projet/...`)
-  renvoient `index.html` → c'est le **SPA fallback** qui corrige les erreurs
-  404 sur les routes profondes.
-- **cleanUrls** : URLs propres (sans `.html`).
+```json
+{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
+```
+
+> Vercel détecte automatiquement Vite (build `npm run build`, sortie `dist`).
+
+### Si /projets renvoie encore 404 après déploiement
+
+C'est un réglage du **dashboard** Vercel qui écrase le fichier. Vérifie :
+
+1. **Settings → General → Build & Development Settings**
+   - Framework Preset : **Vite**
+   - Output Directory : `dist`
+2. **Settings → Git** : le projet doit être connecté au dépôt
+   `My-Portfolio-bon` (branche `main`).
+3. Force un **Redeploy** sans cache (Deployments → ⋯ → Redeploy → décocher
+   "Use existing build cache").
 
 ## Variables d'environnement (à régler dans Vercel)
 
