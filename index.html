@@ -80,7 +80,7 @@
       rel="stylesheet"
     />
 
-    <!-- Structured data: who I am (Person + ProfilePage) — read by Google & AI -->
+    <!-- Structured data — rich graph read by Google, Bing & AI assistants -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -89,10 +89,11 @@
             "@type": "Person",
             "@id": "https://mhd-almouchafaou.online/#person",
             "name": "MHD Almouchafaou",
+            "alternateName": "Mohamed Almouchafaou",
             "url": "https://mhd-almouchafaou.online/",
             "image": "https://mhd-almouchafaou.online/hero-banner1.webp",
             "jobTitle": "Développeur Full Stack",
-            "description": "Développeur full stack spécialisé en applications web et mobiles modernes, performantes et esthétiques.",
+            "description": "Développeur full stack (web & mobile) et co-fondateur d'Amiral Studio, basé à Yaoundé, Cameroun. Spécialisé en applications web et mobiles modernes, performantes et esthétiques.",
             "email": "mailto:mhdalmouchafaou@gmail.com",
             "telephone": "+237692216098",
             "address": {
@@ -100,32 +101,38 @@
               "addressLocality": "Yaoundé",
               "addressCountry": "CM"
             },
+            "worksFor": { "@id": "https://mhd-almouchafaou.online/#amiral" },
             "knowsAbout": [
-              "React",
-              "React Native",
-              "Next.js",
-              "Node.js",
-              "Flutter",
-              "TypeScript",
-              "PHP",
-              "Laravel",
-              "Python",
-              "UI/UX Design",
-              "Développement Web",
-              "Développement Mobile"
+              "React", "React Native", "Next.js", "Vue", "Node.js", "Flutter",
+              "Dart", "TypeScript", "JavaScript", "PHP", "Laravel", "Python",
+              "PostgreSQL", "MySQL", "MongoDB", "Supabase", "Firebase",
+              "Tailwind CSS", "UI/UX Design", "Développement Web",
+              "Développement Mobile", "SaaS", "Intégration IA"
             ],
+            "knowsLanguage": ["fr", "en"],
             "sameAs": [
               "https://github.com/mhd-Almouchafaou",
-              "https://mhd-almouchafaou.online"
+              "https://www.linkedin.com/in/mhd-almouchafaou-aa6a5b2a1",
+              "https://www.instagram.com/almouchafaoumhd",
+              "https://www.amiral-studio.com"
             ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://mhd-almouchafaou.online/#amiral",
+            "name": "Amiral Studio",
+            "url": "https://www.amiral-studio.com",
+            "description": "Product studio qui conçoit et publie des solutions SaaS, applications mobiles et intégrations IA pour startups, scale-ups et entreprises ambitieuses.",
+            "founder": { "@id": "https://mhd-almouchafaou.online/#person" },
+            "slogan": "Reflecting Excellence"
           },
           {
             "@type": "WebSite",
             "@id": "https://mhd-almouchafaou.online/#website",
             "url": "https://mhd-almouchafaou.online/",
             "name": "MHD Almouchafaou — Portfolio",
-            "description": "Portfolio de MHD Almouchafaou, développeur full stack web et mobile.",
-            "inLanguage": "fr-FR",
+            "description": "Portfolio de MHD Almouchafaou, développeur full stack web et mobile, co-fondateur d'Amiral Studio.",
+            "inLanguage": ["fr-FR", "en-US"],
             "publisher": { "@id": "https://mhd-almouchafaou.online/#person" }
           },
           {
@@ -136,20 +143,151 @@
             "isPartOf": { "@id": "https://mhd-almouchafaou.online/#website" },
             "about": { "@id": "https://mhd-almouchafaou.online/#person" },
             "inLanguage": "fr-FR"
+          },
+          {
+            "@type": "ItemList",
+            "name": "Projets de MHD Almouchafaou",
+            "itemListElement": [
+              {
+                "@type": "ListItem", "position": 1,
+                "item": {
+                  "@type": "CreativeWork",
+                  "name": "SBC Collect & Retrait",
+                  "description": "Application mobile de collecte et de retrait de fonds (React Native, Expo, Supabase, TypeScript).",
+                  "url": "https://mhd-almouchafaou.online/projet/sbc-collect",
+                  "creator": { "@id": "https://mhd-almouchafaou.online/#person" }
+                }
+              },
+              {
+                "@type": "ListItem", "position": 2,
+                "item": {
+                  "@type": "CreativeWork",
+                  "name": "MyConcours",
+                  "description": "Application mobile de préparation aux concours (React Native, Expo, Supabase).",
+                  "url": "https://mhd-almouchafaou.online/projet/myconcours",
+                  "creator": { "@id": "https://mhd-almouchafaou.online/#person" }
+                }
+              },
+              {
+                "@type": "ListItem", "position": 3,
+                "item": {
+                  "@type": "CreativeWork",
+                  "name": "Site web MUSAN",
+                  "description": "Site web institutionnel responsive et performant (React, Tailwind CSS, Node.js).",
+                  "url": "https://mhd-almouchafaou.online/projet/musan",
+                  "creator": { "@id": "https://mhd-almouchafaou.online/#person" }
+                }
+              },
+              {
+                "@type": "ListItem", "position": 4,
+                "item": {
+                  "@type": "CreativeWork",
+                  "name": "CD Connect",
+                  "description": "Application mobile de mise en relation et services connectés (React Native, Flutter, Firebase).",
+                  "url": "https://mhd-almouchafaou.online/projet/cd-connect",
+                  "creator": { "@id": "https://mhd-almouchafaou.online/#person" }
+                }
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://mhd-almouchafaou.online/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Qui est MHD Almouchafaou ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "MHD Almouchafaou est un développeur full stack (web et mobile) basé à Yaoundé, au Cameroun, et co-fondateur d'Amiral Studio. Il conçoit et développe des applications web et mobiles modernes avec React, React Native, Node.js et Flutter."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Que fait Amiral Studio ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Amiral Studio, co-fondé par MHD Almouchafaou, est un product studio qui conçoit et publie des solutions SaaS, des applications mobiles et des intégrations IA pour startups, scale-ups et entreprises ambitieuses."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Quelles technologies maîtrise MHD Almouchafaou ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Front-end : React, Next.js, Vue, TypeScript, Tailwind CSS. Back-end : Node.js, Python, PHP, Laravel, PostgreSQL, MongoDB, Supabase, Firebase. Mobile : React Native, Expo, Flutter, Kotlin, Swift."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Comment contacter MHD Almouchafaou ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Par email à mhdalmouchafaou@gmail.com, via son portfolio mhd-almouchafaou.online, ou sur LinkedIn et GitHub (@mhd-Almouchafaou)."
+                }
+              }
+            ]
           }
         ]
       }
     </script>
   </head>
   <body>
-    <!-- Crawler-visible content for SPAs (hidden visually, read by bots) -->
+    <!-- Crawler-visible content for SPAs (read by bots / AI that don't run JS).
+         The SSG step also injects the full rendered HTML at build time. -->
     <noscript>
-      <h1>MHD Almouchafaou — Développeur Full Stack Web & Mobile</h1>
+      <h1>MHD Almouchafaou — Développeur Full Stack Web &amp; Mobile</h1>
       <p>
-        Développeur full stack basé à Yaoundé, Cameroun. Je conçois et développe
-        des applications web et mobiles modernes avec React, React Native,
-        Node.js et Flutter. Contact : mhdalmouchafaou@gmail.com
+        Développeur full stack (web &amp; mobile) et co-fondateur d'Amiral
+        Studio, basé à Yaoundé, Cameroun. Je conçois et développe des
+        applications web et mobiles modernes, performantes et esthétiques, du
+        design à la mise en production. Contact : mhdalmouchafaou@gmail.com
       </p>
+
+      <h2>Compétences</h2>
+      <p>
+        Front-end : React, Next.js, Vue, TypeScript, JavaScript, Tailwind CSS,
+        Three.js. Back-end : Node.js, Python, PHP, Laravel, GraphQL, PostgreSQL,
+        MySQL, MongoDB, Supabase, Firebase. Mobile : React Native, Expo,
+        Flutter, Dart, Kotlin, Swift, Android, Ionic. Outils &amp; Design : Git,
+        Docker, Vercel, Figma, Stripe.
+      </p>
+
+      <h2>Projets</h2>
+      <ul>
+        <li>
+          <a href="https://mhd-almouchafaou.online/projet/sbc-collect">SBC Collect &amp; Retrait</a>
+          — Application mobile de collecte et de retrait de fonds (React Native, Expo, Supabase, TypeScript).
+        </li>
+        <li>
+          <a href="https://mhd-almouchafaou.online/projet/myconcours">MyConcours</a>
+          — Application mobile de préparation aux concours (React Native, Expo, Supabase).
+        </li>
+        <li>
+          <a href="https://mhd-almouchafaou.online/projet/musan">Site web MUSAN</a>
+          — Site web institutionnel responsive et performant (React, Tailwind CSS, Node.js).
+        </li>
+        <li>
+          <a href="https://mhd-almouchafaou.online/projet/cd-connect">CD Connect</a>
+          — Application mobile de mise en relation et services connectés (React Native, Flutter, Firebase).
+        </li>
+      </ul>
+
+      <h2>Parcours</h2>
+      <ul>
+        <li>Co-fondateur — Amiral Studio (2025 — présent), product studio SaaS, Mobile &amp; IA. « Reflecting Excellence ».</li>
+        <li>Développeur Full Stack — Freelance (2024 — présent).</li>
+        <li>Développeur Mobile — Projets clients (2024 — présent).</li>
+        <li>Développeur Web — Freelance (2022 — 2024).</li>
+      </ul>
+
+      <h2>Liens</h2>
+      <ul>
+        <li><a href="https://www.amiral-studio.com">Amiral Studio</a></li>
+        <li><a href="https://github.com/mhd-Almouchafaou">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/mhd-almouchafaou-aa6a5b2a1">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/almouchafaoumhd">Instagram</a></li>
+      </ul>
     </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

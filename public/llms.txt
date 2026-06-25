@@ -1,0 +1,57 @@
+# MHD Almouchafaou
+
+> Développeur Full Stack (Web & Mobile) et co-fondateur d'Amiral Studio, basé à
+> Yaoundé, Cameroun. Je conçois et développe des applications web et mobiles
+> modernes, performantes et esthétiques — du design à la mise en production.
+
+MHD Almouchafaou (Mohamed Almouchafaou) est un développeur full stack camerounais
+spécialisé dans la création de produits numériques web et mobiles. Il est
+co-fondateur d'Amiral Studio, un product studio qui conçoit et publie des
+solutions SaaS, des applications mobiles et des intégrations IA pour startups,
+scale-ups et entreprises ambitieuses.
+
+## Profil
+
+- **Nom** : MHD Almouchafaou
+- **Rôle** : Développeur Full Stack — Web & Mobile
+- **Poste** : Co-fondateur d'Amiral Studio (product studio SaaS, Mobile, IA)
+- **Localisation** : Yaoundé, Cameroun
+- **Email** : mhdalmouchafaou@gmail.com
+- **Site** : https://mhd-almouchafaou.online
+- **Langues du site** : Français, Anglais
+
+## Compétences
+
+- **Front-end** : HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Vue, Tailwind CSS, Bootstrap, Three.js
+- **Back-end** : Node.js, Python, PHP, Laravel, GraphQL, PostgreSQL, MySQL, MongoDB, Supabase, Firebase
+- **Mobile** : React Native, Expo, Flutter, Dart, Kotlin, Swift, Android, Ionic
+- **Outils & Design** : Git, GitHub, GitLab, Docker, Vercel, Netlify, Cloudflare, Figma, Postman, Notion, Stripe
+- **Services** : Développement web, Applications mobiles (iOS/Android), Développement back-end, UI/UX Design, intégrations IA, e-commerce
+
+## Projets
+
+- [SBC Collect & Retrait](https://mhd-almouchafaou.online/projet/sbc-collect) : Application mobile de collecte et de retrait de fonds (React Native, Expo, Supabase, TypeScript). Parcours fluide, gestion des transactions en temps réel, expérience utilisateur soignée.
+- [MyConcours](https://mhd-almouchafaou.online/projet/myconcours) : Application mobile de préparation aux concours (React Native, Expo, Supabase). Entraînements par épreuve, suivi de progression, contenus organisés et mode hors-ligne.
+- [Site web MUSAN](https://mhd-almouchafaou.online/projet/musan) : Site web institutionnel responsive et performant (React, Tailwind CSS, Node.js), pensé pour la visibilité et le référencement.
+- [CD Connect](https://mhd-almouchafaou.online/projet/cd-connect) : Application mobile de mise en relation et services connectés (React Native, Flutter, Firebase). Temps réel, notifications push, interface intuitive.
+
+## Parcours
+
+- **Co-fondateur — Amiral Studio** (2025 — présent) : product studio qui conçoit et publie des solutions SaaS, applications mobiles et intégrations IA. Devise : "Reflecting Excellence".
+- **Développeur Full Stack — Freelance** (2024 — présent) : conception et développement d'applications web et mobiles pour divers clients, du design à la production.
+- **Développeur Mobile — Projets clients** (2024 — présent) : création et publication d'applications mobiles avec React Native (Expo) et Supabase, jusqu'à la mise sur les stores.
+- **Développeur Web — Freelance** (2022 — 2024) : sites web responsives, performants et sécurisés, intégrations back-end et bases de données.
+
+## Liens
+
+- Portfolio : https://mhd-almouchafaou.online
+- Amiral Studio : https://www.amiral-studio.com
+- GitHub : https://github.com/mhd-Almouchafaou
+- LinkedIn : https://www.linkedin.com/in/mhd-almouchafaou-aa6a5b2a1
+- Instagram : https://www.instagram.com/almouchafaoumhd
+
+## Contact
+
+Pour un projet web ou mobile, écrire à mhdalmouchafaou@gmail.com ou via le
+formulaire/section contact du portfolio. Disponible pour des missions freelance
+et des collaborations via Amiral Studio.
