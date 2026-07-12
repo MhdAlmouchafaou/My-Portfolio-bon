@@ -167,8 +167,8 @@ export function Navbar() {
           {/* Desktop CTA — download CV (hidden on mobile) */}
           <Magnetic strength={0.3} className="hidden md:block">
             <a
-              href="/CV-MHD.pdf"
-              download="CV-MHD-Almouchafaou.pdf"
+              href="/CV-MHD-ALMOUCHAFAOU.pdf"
+              download="CV-MHD-ALMOUCHAFAOU.pdf"
               data-cursor
               data-cursor-label={t.nav.cvLabel}
               className="flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-electric"
@@ -282,8 +282,8 @@ function MobileMenu({
               </span>
             </button>
             <a
-              href="/CV-MHD.pdf"
-              download="CV-MHD-Almouchafaou.pdf"
+              href="/CV-MHD-ALMOUCHAFAOU.pdf"
+              download="CV-MHD-ALMOUCHAFAOU.pdf"
               onClick={onClose}
               className="flex items-center gap-2 rounded-full bg-paper px-6 py-3.5 text-sm font-medium text-ink"
             >
