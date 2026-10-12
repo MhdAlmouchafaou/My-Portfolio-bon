@@ -52,10 +52,10 @@ export const profile = {
 } as const
 
 export const stats = [
-  { value: 9, suffix: ' ans', label: 'à construire des produits en ligne' },
-  { value: 140, suffix: 'k', label: 'personnes suivent Cameroon Desk' },
-  { value: 5, suffix: '', label: 'plateformes web et mobiles lancées' },
-  { value: 6, suffix: '', label: 'services, du design au déploiement' },
+  { value: 95, suffix: '%', label: 'Maîtrise Front-end' },
+  { value: 90, suffix: '%', label: 'Développement Mobile' },
+  { value: 6, suffix: '', label: 'Services proposés' },
+  { value: 100, suffix: '%', label: 'Projets livrés avec soin' },
 ] as const
 
 export type Project = {

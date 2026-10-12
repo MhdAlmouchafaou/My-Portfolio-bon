@@ -34,11 +34,11 @@ const data = {
     about: {
       label: '(01) À propos',
       statement: {
-        lead: 'Vous avez l’idée.',
-        rest: 'Je la transforme en produit qui marche.',
+        lead: 'Rendre simple',
+        rest: "ce qui est compliqué, de l'idée jusqu'à la mise en ligne.",
       },
       intro:
-        "Je construis des produits en ligne depuis 2017. Tout a commencé avec Cameroon Desk, une plateforme d'emplois et de concours suivie aujourd'hui par plus de 140 000 personnes. Depuis, je développe des sites et des applications mobiles pour mes projets et pour mes clients. Je m'occupe de tout, de la maquette à la mise en ligne, et je reste disponible après la livraison.",
+        "Je suis développeur full stack. Je conçois des sites et des applications mobiles rapides, clairs et agréables à utiliser. Je pars de votre idée, je dessine les premières maquettes et je vous accompagne jusqu'à la mise en production.",
     },
     work: {
       label: '(02) Projets',
@@ -120,11 +120,11 @@ const data = {
     about: {
       label: '(01) About',
       statement: {
-        lead: 'You have the idea.',
-        rest: 'I turn it into a product that works.',
+        lead: 'Making simple',
+        rest: 'what is complicated, from the idea all the way to launch.',
       },
       intro:
-        "I've been building products online since 2017. It started with Cameroon Desk, a jobs and exams platform now followed by more than 140,000 people. Since then I've built websites and mobile apps for my own projects and for clients. I handle everything, from the first mockup to launch, and I stay around after delivery.",
+        "I'm a full stack developer. I design websites and mobile apps that are fast, clear and pleasant to use. I start from your idea, sketch the first mockups and stay with you until the product is live.",
     },
     work: {
       label: '(02) Work',
