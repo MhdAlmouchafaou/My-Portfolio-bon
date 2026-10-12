@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { profile } from '@/data/portfolio'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
-import { useLang } from '@/i18n/LanguageContext'
 
 /**
  * Intro preloader — a counter races 0→100 while the name reveals, then the
@@ -11,7 +10,6 @@ import { useLang } from '@/i18n/LanguageContext'
  */
 export function Preloader({ onDone }: { onDone: () => void }) {
   const reduced = useReducedMotion()
-  const { t } = useLang()
   const [count, setCount] = useState(0)
   const [done, setDone] = useState(false)
 
@@ -28,7 +26,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
 
     let raf = 0
     let current = 0
-    const duration = 2000
+    const duration = 1400
     let startTs = 0
 
     const tick = (ts: number) => {
@@ -86,10 +84,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
           </div>
 
           {/* Counter */}
-          <div className="flex items-end justify-between">
-            <span className="font-mono text-xs tracking-widest uppercase opacity-70">
-              {t.preloader.tagline}
-            </span>
+          <div className="flex items-end justify-end">
             <span className="font-serif text-6xl tabular-nums md:text-8xl">
               {count}
             </span>

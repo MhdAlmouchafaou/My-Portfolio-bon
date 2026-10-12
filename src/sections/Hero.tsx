@@ -1,29 +1,27 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowDownRight } from 'lucide-react'
-import { ScrollyCanvas } from '@/components/ScrollyCanvas'
 import { useLang } from '@/i18n/LanguageContext'
 
 /**
- * Hero — light/Swiss, with a scrollytelling 3D object at center. A tall scroll
- * track keeps the canvas pinned; as you scroll, the (background-removed) 3D
- * receipt plays through its animation frame by frame. Oversized type frames it
- * left/right and parts away as the sequence advances.
+ * Hero — light/Swiss, full-screen. No pinning: the page scrolls normally and,
+ * as the hero leaves the screen, the two title lines part left and right and
+ * fade out within that single natural scroll.
  */
 export function Hero({ ready }: { ready: boolean }) {
   const ref = useRef<HTMLElement>(null)
   const { t } = useLang()
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start start', 'end end'],
+    // 0 when the hero fills the screen, 1 once it has fully scrolled away.
+    offset: ['start start', 'end start'],
   })
 
-  const leftX = useTransform(scrollYProgress, [0, 0.55], ['0%', '-55%'])
-  const rightX = useTransform(scrollYProgress, [0, 0.55], ['0%', '55%'])
+  const leftX = useTransform(scrollYProgress, [0, 0.6], ['0%', '-60%'])
+  const rightX = useTransform(scrollYProgress, [0, 0.6], ['0%', '60%'])
   // Single, monotonic scroll-driven fade (1 → 0). No re-appearing.
-  const titleOpacity = useTransform(scrollYProgress, [0.12, 0.34], [1, 0])
-  const cueOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0])
-  const objScale = useTransform(scrollYProgress, [0, 1], [1, 1.12])
+  const titleOpacity = useTransform(scrollYProgress, [0.05, 0.55], [1, 0])
+  const cueOpacity = useTransform(scrollYProgress, [0, 0.15], [1, 0])
 
   // Entrance: animate ONLY transform (y), never opacity — so it can't
   // conflict with the scroll-driven opacity above and flicker.
@@ -34,20 +32,9 @@ export function Hero({ ready }: { ready: boolean }) {
   })
 
   return (
-    <section ref={ref} className="relative h-[320vh] bg-paper">
-      <div className="sticky top-0 flex h-dvh flex-col items-center justify-center overflow-hidden px-6">
-        {/* Scrollytelling object (transparent), centered */}
-        <motion.div
-          style={{ scale: objScale }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: ready ? 1 : 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="absolute top-1/2 left-1/2 h-[78vh] w-[min(90vw,540px)] -translate-x-1/2 -translate-y-1/2"
-        >
-          <ScrollyCanvas progress={scrollYProgress} className="h-full w-full" />
-        </motion.div>
-
-        {/* Oversized type, framing the object. A single opacity owner per
+    <section ref={ref} className="relative h-dvh bg-paper">
+      <div className="relative flex h-full flex-col items-center justify-center overflow-hidden px-6">
+        {/* Oversized type. A single opacity owner per
             element: the inner wrapper handles the one-time entrance fade,
             the outer applies the scroll-driven exit fade. */}
         <motion.div
