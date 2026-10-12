@@ -26,13 +26,13 @@ const data = {
       eyebrow: 'MHD Almouchafaou',
       titleLine1: 'Co-fondateur',
       titleLine2: "d'Amiral Studio",
-      role: 'Développeur full stack, web et mobile',
+      role: 'Développeur Full Stack — Web & Mobile',
       tagline:
         'Je transforme vos idées en produits web et mobiles rapides, élégants et qui marquent.',
       scroll: 'Défiler',
     },
     about: {
-      label: '(01) À propos',
+      label: '(01) — À propos',
       statement: {
         lead: 'Rendre simple',
         rest: "ce qui est compliqué, de l'idée jusqu'à la mise en ligne.",
@@ -41,7 +41,7 @@ const data = {
         "Je suis développeur full stack. Je conçois des sites et des applications mobiles rapides, clairs et agréables à utiliser. Je pars de votre idée, je dessine les premières maquettes et je vous accompagne jusqu'à la mise en production.",
     },
     work: {
-      label: '(02) Projets',
+      label: '(02) — Projets',
       heading1: 'Réalisations',
       heading2: 'récentes.',
       caseStudy: 'Étude de cas',
@@ -54,18 +54,18 @@ const data = {
       keywords: 'Design · Code · Mobile · Performance',
     },
     services: {
-      label: '(03) Ce que je fais',
+      label: '(03) — Ce que je fais',
       heading1: 'Une expertise',
       heading2: 'complète.',
     },
     stack: {
-      label: '(04) Stack',
+      label: '(04) — Stack',
       heading1: 'Les technologies que je',
       heading2: 'maîtrise.',
       timeline: 'Parcours',
     },
     contact: {
-      label: '(05) Travaillons ensemble',
+      label: '(05) — Travaillons ensemble',
       heading1: 'Un projet en tête ?',
       heading2: 'Donnons-lui vie.',
       footerRole: 'Développeur Full Stack',
@@ -112,13 +112,13 @@ const data = {
       eyebrow: 'MHD Almouchafaou',
       titleLine1: 'Co-founder',
       titleLine2: 'of Amiral Studio',
-      role: 'Full stack developer, web and mobile',
+      role: 'Full Stack Developer — Web & Mobile',
       tagline:
         'I turn your ideas into fast, polished web and mobile products that leave a mark.',
       scroll: 'Scroll',
     },
     about: {
-      label: '(01) About',
+      label: '(01) — About',
       statement: {
         lead: 'Making simple',
         rest: 'what is complicated, from the idea all the way to launch.',
@@ -127,7 +127,7 @@ const data = {
         "I'm a full stack developer. I design websites and mobile apps that are fast, clear and pleasant to use. I start from your idea, sketch the first mockups and stay with you until the product is live.",
     },
     work: {
-      label: '(02) Work',
+      label: '(02) — Work',
       heading1: 'Selected',
       heading2: 'projects.',
       caseStudy: 'Case study',
@@ -140,18 +140,18 @@ const data = {
       keywords: 'Design · Code · Mobile · Performance',
     },
     services: {
-      label: '(03) What I do',
+      label: '(03) — What I do',
       heading1: 'End-to-end',
       heading2: 'expertise.',
     },
     stack: {
-      label: '(04) Stack',
+      label: '(04) — Stack',
       heading1: 'The technologies I',
       heading2: 'master.',
       timeline: 'Experience',
     },
     contact: {
-      label: "(05) Let's work together",
+      label: "(05) — Let's work together",
       heading1: 'Got a project in mind?',
       heading2: "Let's build it.",
       footerRole: 'Full Stack Developer',
