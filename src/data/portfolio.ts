@@ -255,28 +255,28 @@ export const experiences: Experience[] = [
     company: 'Amiral Studio',
     period: '2025 — Présent',
     description:
-      'Co-fondateur d’Amiral Studio, product studio qui conçoit et publie des solutions SaaS, applications mobiles et intégrations IA pour startups, scale-ups et entreprises ambitieuses. — Reflecting Excellence.',
+      'J’ai cofondé Amiral Studio, un studio produit. Nous concevons et lançons des solutions SaaS, des applications mobiles et des intégrations IA pour les startups, les scale-ups et les entreprises qui veulent aller plus loin. Notre devise : Reflecting Excellence.',
   },
   {
     role: 'Développeur Full Stack',
     company: 'Freelance',
     period: '2024 — Présent',
     description:
-      "Conception et développement d'applications web et mobiles pour divers clients, du design à la mise en production (SBC Collect, MyConcours, CD Connect, MUSAN).",
+      "Je conçois et développe des applications web et mobiles pour mes clients. Je m'occupe du design comme de la mise en production. Parmi elles : SBC Collect, MyConcours, CD Connect et MUSAN.",
   },
   {
     role: 'Développeur Mobile',
     company: 'Projets clients',
     period: '2024 — Présent',
     description:
-      'Création et publication d’applications mobiles avec React Native (Expo) et Supabase, jusqu’à la préparation pour le Store.',
+      'Je crée des applications mobiles avec React Native (Expo) et Supabase, et je les prépare jusqu’à leur publication sur les stores.',
   },
   {
     role: 'Développeur Web',
     company: 'Freelance',
     period: '2022 — 2024',
     description:
-      'Sites web responsives, performants et sécurisés ; intégrations back-end (Node.js, PHP, Python) et bases de données.',
+      'Je réalisais des sites web rapides, sécurisés et adaptés à tous les écrans, avec la partie back-end (Node.js, PHP, Python) et les bases de données.',
   },
 ]
 
@@ -334,12 +334,10 @@ export const stack: StackGroup[] = [
       { name: 'Git', slug: 'git' },
       { name: 'GitHub', slug: 'github' },
       { name: 'GitLab', slug: 'gitlab' },
-      { name: 'Docker', slug: 'docker' },
       { name: 'Vercel', slug: 'vercel' },
       { name: 'Cloudflare', slug: 'cloudflare' },
       { name: 'Figma', slug: 'figma' },
       { name: 'Notion', slug: 'notion' },
-      { name: 'Stripe', slug: 'stripe' },
     ],
   },
 ]

@@ -139,28 +139,28 @@ const experienceEN: Array<Partial<Experience>> = [
     company: 'Amiral Studio',
     period: '2025 — Present',
     description:
-      'Co-founder of Amiral Studio, a product studio that designs and ships SaaS solutions, mobile apps and AI integrations for startups, scale-ups and ambitious companies. — Reflecting Excellence.',
+      'I co-founded Amiral Studio, a product studio. We design and launch SaaS solutions, mobile apps and AI integrations for startups, scale-ups and companies that want to go further. Our motto: Reflecting Excellence.',
   },
   {
     role: 'Full Stack Developer',
     company: 'Freelance',
     period: '2024 — Present',
     description:
-      'Designing and building web and mobile apps for various clients, from design to production (SBC Collect, MyConcours, CD Connect, MUSAN).',
+      'I design and build web and mobile apps for my clients, handling everything from design to production. A few of them: SBC Collect, MyConcours, CD Connect and MUSAN.',
   },
   {
     role: 'Mobile Developer',
     company: 'Client projects',
     period: '2024 — Present',
     description:
-      'Building and publishing mobile apps with React Native (Expo) and Supabase, all the way to Store readiness.',
+      'I build mobile apps with React Native (Expo) and Supabase, and take them all the way to store release.',
   },
   {
     role: 'Web Developer',
     company: 'Freelance',
     period: '2022 — 2024',
     description:
-      'Responsive, performant and secure websites; back-end integrations (Node.js, PHP, Python) and databases.',
+      'I built fast, secure websites that work on every screen, along with the back end (Node.js, PHP, Python) and databases.',
   },
 ]
 
