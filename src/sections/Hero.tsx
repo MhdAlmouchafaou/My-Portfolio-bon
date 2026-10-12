@@ -17,14 +17,12 @@ export function Hero({ ready }: { ready: boolean }) {
     offset: ['start start', 'end start'],
   })
 
-  const leftX = useTransform(scrollYProgress, [0, 0.6], ['0%', '-60%'])
-  const rightX = useTransform(scrollYProgress, [0, 0.6], ['0%', '60%'])
-  // Single, monotonic scroll-driven fade (1 → 0). No re-appearing.
-  const titleOpacity = useTransform(scrollYProgress, [0.05, 0.55], [1, 0])
-  const cueOpacity = useTransform(scrollYProgress, [0, 0.15], [1, 0])
+  // Pure transform, no opacity: the lines slide out to the sides within the
+  // first half of the scroll, directly tied to the finger (no lag, no reversal).
+  const leftX = useTransform(scrollYProgress, [0, 0.5], ['0vw', '-110vw'], { clamp: true })
+  const rightX = useTransform(scrollYProgress, [0, 0.5], ['0vw', '110vw'], { clamp: true })
 
-  // Entrance: animate ONLY transform (y), never opacity — so it can't
-  // conflict with the scroll-driven opacity above and flicker.
+  // Entrance: one-time slide-up when the preloader lifts.
   const enter = (delay: number) => ({
     initial: { y: 40 },
     animate: ready ? { y: 0 } : { y: 40 },
@@ -32,13 +30,10 @@ export function Hero({ ready }: { ready: boolean }) {
   })
 
   return (
-    <section ref={ref} className="relative h-dvh bg-paper">
+    <section ref={ref} className="relative h-svh bg-paper">
       <div className="relative flex h-full flex-col items-center justify-center overflow-hidden px-6">
-        {/* Oversized type. A single opacity owner per
-            element: the inner wrapper handles the one-time entrance fade,
-            the outer applies the scroll-driven exit fade. */}
-        <motion.div
-          style={{ opacity: titleOpacity }}
+        {/* Oversized type: one-time entrance, then scroll-driven slide only. */}
+        <div
           className="relative z-10 flex w-full max-w-[1600px] flex-col items-center text-center"
         >
           <motion.div style={{ x: leftX }} className="self-start">
@@ -75,31 +70,18 @@ export function Hero({ ready }: { ready: boolean }) {
               </motion.div>
             </motion.div>
           </motion.div>
-        </motion.div>
+        </div>
 
         {/* Bottom cue */}
-        <motion.div
-          style={{ opacity: cueOpacity }}
-          className="absolute right-6 bottom-8 left-6 z-10 flex items-end justify-between md:right-12 md:left-12"
+        <motion.span
+          initial={{ opacity: 0, y: 20 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.9, delay: 0.8, ease: 'easeOut' }}
+          className="absolute right-6 bottom-8 z-10 flex items-center gap-2 font-mono text-xs tracking-widest text-ink uppercase md:right-12"
         >
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.9, delay: 0.8, ease: 'easeOut' }}
-            className="max-w-xs text-balance text-sm leading-relaxed text-ink-soft"
-          >
-            {t.hero.tagline}
-          </motion.p>
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.9, delay: 0.9, ease: 'easeOut' }}
-            className="flex items-center gap-2 font-mono text-xs tracking-widest text-ink uppercase"
-          >
-            {t.hero.scroll}
-            <ArrowDownRight className="size-4 animate-bounce" />
-          </motion.span>
-        </motion.div>
+          {t.hero.scroll}
+          <ArrowDownRight className="size-4 animate-bounce" />
+        </motion.span>
       </div>
     </section>
   )

@@ -14,10 +14,10 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     if (reduced) return
 
     const lenis = new Lenis({
-      duration: 1.1,
+      duration: 0.8,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.6,
+      touchMultiplier: 1,
     })
 
     let raf = 0
