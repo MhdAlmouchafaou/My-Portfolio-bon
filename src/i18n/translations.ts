@@ -26,22 +26,22 @@ const data = {
       eyebrow: 'MHD Almouchafaou',
       titleLine1: 'Co-fondateur',
       titleLine2: "d'Amiral Studio",
-      role: 'Développeur Full Stack — Web & Mobile',
+      role: 'Développeur full stack, web et mobile',
       tagline:
         'Je transforme vos idées en produits web et mobiles rapides, élégants et qui marquent.',
       scroll: 'Défiler',
     },
     about: {
-      label: '(01) — À propos',
+      label: '(01) À propos',
       statement: {
-        lead: 'Rendre simple',
-        rest: "ce qui est complexe — de l'idée à la mise en ligne.",
+        lead: 'Vous avez l’idée.',
+        rest: 'Je la transforme en produit qui marche.',
       },
       intro:
-        "Développeur full stack passionné, je conçois des expériences numériques qui allient performance, clarté et esthétique. Du premier croquis à la mise en production, je transforme des idées ambitieuses en produits web et mobiles que les gens aiment utiliser.",
+        "Je construis des produits en ligne depuis 2017. Tout a commencé avec Cameroon Desk, une plateforme d'emplois et de concours suivie aujourd'hui par plus de 140 000 personnes. Depuis, je développe des sites et des applications mobiles pour mes projets et pour mes clients. Je m'occupe de tout, de la maquette à la mise en ligne, et je reste disponible après la livraison.",
     },
     work: {
-      label: '(02) — Projets',
+      label: '(02) Projets',
       heading1: 'Réalisations',
       heading2: 'récentes.',
       caseStudy: 'Étude de cas',
@@ -54,18 +54,18 @@ const data = {
       keywords: 'Design · Code · Mobile · Performance',
     },
     services: {
-      label: '(03) — Ce que je fais',
+      label: '(03) Ce que je fais',
       heading1: 'Une expertise',
       heading2: 'complète.',
     },
     stack: {
-      label: '(04) — Stack',
+      label: '(04) Stack',
       heading1: 'Les technologies que je',
       heading2: 'maîtrise.',
       timeline: 'Parcours',
     },
     contact: {
-      label: '(05) — Travaillons ensemble',
+      label: '(05) Travaillons ensemble',
       heading1: 'Un projet en tête ?',
       heading2: 'Donnons-lui vie.',
       footerRole: 'Développeur Full Stack',
@@ -112,22 +112,22 @@ const data = {
       eyebrow: 'MHD Almouchafaou',
       titleLine1: 'Co-founder',
       titleLine2: 'of Amiral Studio',
-      role: 'Full Stack Developer — Web & Mobile',
+      role: 'Full stack developer, web and mobile',
       tagline:
         'I turn your ideas into fast, polished web and mobile products that leave a mark.',
       scroll: 'Scroll',
     },
     about: {
-      label: '(01) — About',
+      label: '(01) About',
       statement: {
-        lead: 'Making simple',
-        rest: 'what is complex — from idea to launch.',
+        lead: 'You have the idea.',
+        rest: 'I turn it into a product that works.',
       },
       intro:
-        'A passionate full stack developer, I craft digital experiences that blend performance, clarity and aesthetics. From the first sketch to production, I turn ambitious ideas into web and mobile products people love to use.',
+        "I've been building products online since 2017. It started with Cameroon Desk, a jobs and exams platform now followed by more than 140,000 people. Since then I've built websites and mobile apps for my own projects and for clients. I handle everything, from the first mockup to launch, and I stay around after delivery.",
     },
     work: {
-      label: '(02) — Work',
+      label: '(02) Work',
       heading1: 'Selected',
       heading2: 'projects.',
       caseStudy: 'Case study',
@@ -140,18 +140,18 @@ const data = {
       keywords: 'Design · Code · Mobile · Performance',
     },
     services: {
-      label: '(03) — What I do',
+      label: '(03) What I do',
       heading1: 'End-to-end',
       heading2: 'expertise.',
     },
     stack: {
-      label: '(04) — Stack',
+      label: '(04) Stack',
       heading1: 'The technologies I',
       heading2: 'master.',
       timeline: 'Experience',
     },
     contact: {
-      label: "(05) — Let's work together",
+      label: "(05) Let's work together",
       heading1: 'Got a project in mind?',
       heading2: "Let's build it.",
       footerRole: 'Full Stack Developer',

@@ -172,13 +172,13 @@ export function localizeExperiences(lang: Lang): Experience[] {
 /* ---------------------------------- Stats --------------------------------- */
 
 const statLabelsEN = [
-  'Front-end mastery',
-  'Mobile development',
-  'Services offered',
-  'Projects shipped with care',
+  'building products online',
+  'people follow Cameroon Desk',
+  'web and mobile platforms launched',
+  'services, from design to deployment',
 ]
 
 export function localizeStats(lang: Lang) {
   if (lang === 'fr') return frStats
-  return frStats.map((s, i) => ({ ...s, label: statLabelsEN[i] ?? s.label }))
+  return frStats.map((s, i) => ({ ...s, suffix: s.suffix === ' ans' ? ' yrs' : s.suffix, label: statLabelsEN[i] ?? s.label }))
 }

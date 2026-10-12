@@ -54,7 +54,7 @@ export function Hero({ ready }: { ready: boolean }) {
             </motion.div>
           </motion.div>
 
-          <motion.div style={{ x: rightX }} className="self-end text-right">
+          <motion.div style={{ x: rightX }} className="mt-3 self-end text-right md:mt-6">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: ready ? 1 : 0 }}
