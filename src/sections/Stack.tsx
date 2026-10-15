@@ -96,21 +96,21 @@ function StackRow({ group, index }: { group: StackGroup; index: number }) {
     offset: ['start end', 'end start'],
   })
   // Alternate rows drift in opposite directions, a few percent only.
-  const from = index % 2 ? -4 : 5
-  const to = index % 2 ? 1.5 : -1
+  const from = index % 2 ? -2 : 2.5
+  const to = index % 2 ? 0.5 : -0.5
   const x = useTransform(scrollYProgress, [0, 1], [`${from}%`, `${to}%`])
 
   return (
     <div
       ref={ref}
-      className="border-line grid gap-x-10 gap-y-4 border-t py-7 md:grid-cols-[13rem_1fr] md:py-9"
+      className="border-line grid gap-x-10 gap-y-3 border-t py-5 md:grid-cols-[11rem_1fr] md:py-6"
     >
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '0px 0px -10% 0px' }}
         transition={{ duration: 0.7, ease: EASE }}
-        className="flex items-baseline gap-3 md:flex-col md:gap-1 md:pt-3"
+        className="flex items-baseline gap-3 md:flex-col md:gap-1 md:pt-1.5"
       >
         <h3 className="text-base font-semibold">{group.category}</h3>
         <span className="text-ink-soft text-sm tabular-nums">
@@ -120,7 +120,7 @@ function StackRow({ group, index }: { group: StackGroup; index: number }) {
 
       <motion.ul
         style={reduced ? undefined : { x }}
-        className="stack-row font-display flex flex-wrap gap-x-[0.5em] gap-y-[0.12em] text-[clamp(1.9rem,4.6vw,4.6rem)] leading-[1.08] font-medium tracking-[-0.03em] md:will-change-transform"
+        className="stack-row font-display flex flex-wrap gap-x-[0.55em] gap-y-[0.2em] text-[clamp(1.25rem,2.4vw,2.15rem)] leading-[1.2] font-medium tracking-[-0.03em] md:will-change-transform"
       >
         {group.items.map((tech, ii) => (
           <TechWord
@@ -159,7 +159,7 @@ function TechWord({
         data-cursor
         className="group hover:text-electric inline-flex items-center gap-[0.28em] transition-colors duration-300"
       >
-        <span className="relative inline-flex size-[0.62em] shrink-0 items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:-rotate-12">
+        <span className="relative inline-flex size-[0.8em] shrink-0 items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:-rotate-12">
           {broken ? (
             <span className="text-ink-soft text-[0.6em]">
               {tech.name.charAt(0)}
