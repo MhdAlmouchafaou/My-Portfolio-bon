@@ -21,7 +21,7 @@ export function BrandType() {
   return (
     <section
       ref={ref}
-      className="relative flex flex-col justify-center gap-4 overflow-hidden bg-ink py-24 text-paper md:gap-6 md:py-32"
+      className="relative hidden flex-col justify-center gap-4 overflow-hidden bg-ink py-24 text-paper md:flex md:gap-6 md:py-32"
     >
       <motion.div style={{ x: xLeft }} className="whitespace-nowrap">
         <span className="font-display text-[clamp(2.5rem,8vw,7rem)] leading-[0.9] font-semibold tracking-tight uppercase">
