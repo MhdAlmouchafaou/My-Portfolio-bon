@@ -119,6 +119,13 @@ body {
   display: block;
 }
 
+/* Hero SplitText word masks — a little breathing room so ascenders,
+   descenders and italic overhangs aren't clipped by the tight leading. */
+.hw-mask {
+  padding: 0.14em 0.06em;
+  margin: -0.14em -0.06em;
+}
+
 /* Respect reduced motion globally */
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -10,7 +10,7 @@ dynamiquement depuis Supabase, SEO/SEA complet et tracking analytics maison.
 
 - **React 19** + **TypeScript** + **Vite**
 - **Tailwind CSS v4**
-- **Framer Motion** (animations) + **Lenis** (smooth scroll)
+- **GSAP** (ScrollTrigger, SplitText, ScrambleText : intro et hero) + **Framer Motion** (sections) + **Lenis** (smooth scroll synchronisé au ticker GSAP)
 - **React Router** (pages projets)
 - **Supabase** (projets dynamiques + analytics)
 

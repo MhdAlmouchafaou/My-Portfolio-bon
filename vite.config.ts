@@ -20,6 +20,7 @@ export default defineConfig({
         manualChunks(id) {
           if (id.includes('node_modules')) {
             if (id.includes('framer-motion')) return 'motion'
+            if (id.includes('gsap') || id.includes('lenis')) return 'gsap'
             if (
               id.includes('react') ||
               id.includes('scheduler') ||
