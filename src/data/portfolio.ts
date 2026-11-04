@@ -21,7 +21,7 @@ export const profile = {
     'Je transforme vos idées en solutions web et mobiles innovantes, performantes et esthétiques.',
   intro:
     "Bonjour, je suis un développeur full stack passionné par la création d'expériences numériques exceptionnelles. Je transforme des idées complexes en solutions web et mobiles innovantes, performantes et esthétiques — du design à la mise en production.",
-  portrait: '/hero-banner1.webp',
+  portrait: '/about-portrait.webp',
   socials: [
     {
       label: 'GitHub',

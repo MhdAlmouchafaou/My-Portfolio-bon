@@ -1,5 +1,10 @@
 import { useRef } from 'react'
-import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
+import {
+  motion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from 'framer-motion'
 import { profile } from '@/data/portfolio'
 import { CountUp } from '@/components/anim/CountUp'
 import { useLang } from '@/i18n/LanguageContext'
@@ -19,7 +24,6 @@ export function About() {
   })
 
   const scale = useTransform(scrollYProgress, [0, 1], [1.4, 1])
-  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '-10%'])
   const textY = useTransform(scrollYProgress, [0, 1], ['40vh', '-40vh'])
   const overlay = useTransform(scrollYProgress, [0, 0.5, 1], [0.55, 0.4, 0.55])
 
@@ -31,8 +35,8 @@ export function About() {
           <motion.img
             src={profile.portrait}
             alt={profile.fullName}
-            style={{ scale, y: imgY }}
-            className="h-full w-full object-cover"
+            style={{ scale, transformOrigin: '50% 0%' }}
+            className="h-full w-full object-cover object-top"
             loading="lazy"
           />
           <motion.div
@@ -45,13 +49,15 @@ export function About() {
             style={{ y: textY }}
             className="absolute inset-0 flex items-center justify-center px-6"
           >
-            <p className="max-w-5xl text-center text-headline font-medium text-paper">
-              <span className="font-serif italic">{t.about.statement.lead}</span>{' '}
+            <p className="text-headline text-paper max-w-5xl text-center font-medium">
+              <span className="font-serif italic">
+                {t.about.statement.lead}
+              </span>{' '}
               {t.about.statement.rest}
             </p>
           </motion.div>
 
-          <span className="absolute top-28 left-6 font-mono text-xs tracking-widest text-paper/70 uppercase md:left-12">
+          <span className="text-paper/70 absolute top-28 left-6 font-mono text-xs tracking-widest uppercase md:left-12">
             {t.about.label}
           </span>
         </div>
@@ -124,7 +130,7 @@ function StatItem({
       <div className="font-display text-[clamp(2.75rem,5.5vw,5rem)] leading-[0.9] font-semibold tracking-tight tabular-nums">
         <CountUp value={value} suffix={suffix} />
       </div>
-      <div className="mt-3 max-w-[14ch] text-sm text-ink-soft">{label}</div>
+      <div className="text-ink-soft mt-3 max-w-[14ch] text-sm">{label}</div>
     </motion.div>
   )
 }
@@ -140,7 +146,7 @@ function WordReveal({ text }: { text: string }) {
   return (
     <p
       ref={ref}
-      className="flex flex-wrap text-headline font-medium leading-tight"
+      className="text-headline flex flex-wrap leading-tight font-medium"
     >
       {words.map((word, i) => {
         const start = i / words.length
