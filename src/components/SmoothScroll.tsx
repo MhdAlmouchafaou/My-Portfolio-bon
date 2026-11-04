@@ -1,13 +1,11 @@
 import { useEffect, type ReactNode } from 'react'
 import Lenis from 'lenis'
-import { gsap, ScrollTrigger } from '@/lib/gsap'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
 /**
- * Wraps the app in Lenis smooth scrolling, driven by the GSAP ticker so that
- * ScrollTrigger and Lenis share one clock (no jitter between the smoothed
- * scroll and scrubbed animations). Disabled automatically when the user
- * prefers reduced motion, falling back to native scroll.
+ * Wraps the app in Lenis smooth scrolling — the backbone of the
+ * "award-site" feel. Disabled automatically when the user prefers
+ * reduced motion, falling back to native scroll.
  */
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const reduced = useReducedMotion()
@@ -20,14 +18,14 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       touchMultiplier: 1,
-      autoRaf: false,
     })
 
-    // Keep ScrollTrigger in sync with every Lenis frame.
-    lenis.on('scroll', ScrollTrigger.update)
-    const tick = (time: number) => lenis.raf(time * 1000)
-    gsap.ticker.add(tick)
-    gsap.ticker.lagSmoothing(0)
+    let raf = 0
+    const loop = (time: number) => {
+      lenis.raf(time)
+      raf = requestAnimationFrame(loop)
+    }
+    raf = requestAnimationFrame(loop)
 
     // Allow [data-scroll-to] anchors to drive Lenis.
     const onClick = (e: MouseEvent) => {
@@ -46,8 +44,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     document.addEventListener('click', onClick)
 
     return () => {
-      gsap.ticker.remove(tick)
-      gsap.ticker.lagSmoothing(500, 33)
+      cancelAnimationFrame(raf)
       document.removeEventListener('click', onClick)
       lenis.destroy()
     }
